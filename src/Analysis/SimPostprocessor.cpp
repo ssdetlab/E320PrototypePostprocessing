@@ -278,7 +278,15 @@ FileHandle SimPostprocessor::getInFileHandle(
                              &m_boundTrackParametersGuess);
   dataTree->SetBranchAddress("boundTrackCovGuess", &m_boundTrackCovGuess);
 
-  // KF predicted bound track parameters
+  // Geometry ids (extra) of the track reference surfaces
+  dataTree->SetBranchAddress("referenceSurfaceGeometryIds",
+                             &m_referenceSurfaceGeometryIds);
+
+  // Whether the track reached the reference surfaces
+  dataTree->SetBranchAddress("referenceSurfaceReached",
+                             &m_referenceSurfaceReached);
+
+  // KF predicted bound track parameters at the reference surfaces
   dataTree->SetBranchAddress("boundTrackParametersEst",
                              &m_boundTrackParametersEst);
   dataTree->SetBranchAddress("boundTrackCovEst", &m_boundTrackCovEst);
@@ -294,10 +302,10 @@ FileHandle SimPostprocessor::getInFileHandle(
   // Initial guess of the vertex at the origin
   dataTree->SetBranchAddress("vertexGuess", &m_vertexGuess);
 
-  // KF predicted momentum at the origin
+  // KF predicted momentum at the reference surfaces
   dataTree->SetBranchAddress("originMomentumEst", &m_originMomentumEst);
 
-  // KF predicted vertex at the origin
+  // KF predicted vertex at the reference surfaces
   dataTree->SetBranchAddress("vertexEst", &m_vertexEst);
 
   // True momentum at the origin

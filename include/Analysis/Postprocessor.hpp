@@ -212,9 +212,15 @@ class Postprocessor {
   TVectorD* m_boundTrackParametersGuess = nullptr;
   TMatrixD* m_boundTrackCovGuess = nullptr;
 
-  /// KF predicted bound track parameters
-  TVectorD* m_boundTrackParametersEst = nullptr;
-  TMatrixD* m_boundTrackCovEst = nullptr;
+  /// Geometry ids (extra) of the track reference surfaces
+  std::vector<std::size_t>* m_referenceSurfaceGeometryIds = nullptr;
+
+  /// Whether the track reached the reference surfaces
+  std::vector<bool>* m_referenceSurfaceReached = nullptr;
+
+  /// KF predicted bound track parameters at the reference surfaces
+  std::vector<TVectorD>* m_boundTrackParametersEst = nullptr;
+  std::vector<TMatrixD>* m_boundTrackCovEst = nullptr;
 
   /// Initial guess of the momentum at the IP
   TLorentzVector* m_originMomentumGuess = nullptr;
@@ -222,11 +228,11 @@ class Postprocessor {
   /// Initial guess of the vertex at the IP
   TVector3* m_vertexGuess = nullptr;
 
-  /// KF predicted momentum at the IP
-  TLorentzVector* m_originMomentumEst = nullptr;
+  /// KF predicted momentum at the reference surfaces
+  std::vector<TLorentzVector>* m_originMomentumEst = nullptr;
 
-  /// KF predicted vertex at the IP
-  TVector3* m_vertexEst = nullptr;
+  /// KF predicted vertex at the reference surfaces
+  std::vector<TVector3>* m_vertexEst = nullptr;
 
   /// Chi2 of the track
   /// with respect ot the
