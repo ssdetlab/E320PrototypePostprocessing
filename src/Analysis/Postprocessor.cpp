@@ -319,6 +319,12 @@ FileHandle Postprocessor::getInFileHandle(
   // HT cell intersections count
   dataTree->SetBranchAddress("xCount", &m_xCount);
 
+  // Number of KF iterations until the q/p convergence
+  dataTree->SetBranchAddress("nKFIterations", &m_nKFIterations);
+
+  // Chi2 of the GX2 fit of the parameters estimation
+  dataTree->SetBranchAddress("gx2fChi2", &m_gx2fChi2);
+
   // Set selection tree branches
   selectionTree->SetBranchAddress("xCorrectorStrength", &m_xCorrectorStrength);
   selectionTree->SetBranchAddress("dipoleStrength", &m_dipoleStrength);

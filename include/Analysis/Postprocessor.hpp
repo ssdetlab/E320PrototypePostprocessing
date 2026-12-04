@@ -259,4 +259,10 @@ class Postprocessor {
 
   /// HT cell intersections count
   std::size_t m_xCount = 0;
+
+  /// Number of KF iterations until the q/p convergence
+  std::size_t m_nKFIterations = 0;
+
+  /// Chi2 of the GX2 fit of the parameters estimation
+  double m_gx2fChi2 = 0;
 };
